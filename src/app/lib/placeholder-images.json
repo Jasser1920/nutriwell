@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-video-placeholder",
+      "description": "Dynamic health and wellness visual",
+      "imageUrl": "https://picsum.photos/seed/nutriwell-hero/1200/800",
+      "imageHint": "wellness lifestyle"
+    },
+    {
+      "id": "product-supplement-1",
+      "description": "Premium Vitamin Supplement",
+      "imageUrl": "https://picsum.photos/seed/prod1/600/800",
+      "imageHint": "supplement bottle"
+    },
+    {
+      "id": "product-supplement-2",
+      "description": "Energy Booster Capsules",
+      "imageUrl": "https://picsum.photos/seed/prod2/600/800",
+      "imageHint": "capsules vitamin"
+    },
+    {
+      "id": "product-supplement-3",
+      "description": "Deep Sleep Aid",
+      "imageUrl": "https://picsum.photos/seed/prod3/600/800",
+      "imageHint": "sleep supplement"
+    },
+    {
+      "id": "about-image",
+      "description": "NutriWell facility and team",
+      "imageUrl": "https://picsum.photos/seed/about/800/600",
+      "imageHint": "laboratory wellness"
+    },
+    {
+      "id": "testimonial-user-1",
+      "description": "Happy NutriWell customer",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "portrait athlete"
+    },
+    {
+      "id": "testimonial-user-2",
+      "description": "Active senior user",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "portrait senior"
+    }
+  ]
+}
