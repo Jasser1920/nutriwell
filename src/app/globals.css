@@ -5,26 +5,26 @@
 
 @layer base {
   :root {
-    --background: 200 20% 97%;
-    --foreground: 210 20% 15%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 15%;
+    --card-foreground: 0 0% 4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 15%;
-    --primary: 199 50% 50%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 151 100% 37%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 199 15% 90%;
-    --secondary-foreground: 199 50% 30%;
-    --muted: 210 10% 90%;
-    --muted-foreground: 210 10% 40%;
-    --accent: 180 53% 26%;
-    --accent-foreground: 180 53% 95%;
+    --secondary: 193 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 171 82% 55%;
+    --accent-foreground: 0 0% 4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 10% 85%;
-    --input: 210 10% 85%;
-    --ring: 199 50% 50%;
-    --radius: 0.75rem;
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
+    --ring: 151 100% 37%;
+    --radius: 1rem;
   }
 }
 
@@ -33,17 +33,25 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground selection:bg-primary/20;
+    @apply bg-background text-foreground selection:bg-brand-green/20 font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
   }
 }
 
-.hero-reveal {
-  mask-image: linear-gradient(to right, black 50%, transparent 50%);
-  mask-size: 200% 100%;
-  mask-position: 100% 0;
-  transition: mask-position 1s ease-in-out;
+.pill-button {
+  @apply rounded-full px-9 py-3.5 font-bold transition-all hover:scale-105 active:scale-95;
 }
 
-.hero-reveal:hover {
-  mask-position: 0 0;
+.placeholder-block {
+  @apply flex items-center justify-center bg-[#D1FAE5] rounded-xl text-[#6B7280] italic;
+}
+
+.torn-paper-top {
+  clip-path: polygon(0% 15%, 5% 0%, 10% 15%, 15% 0%, 20% 15%, 25% 0%, 30% 15%, 35% 0%, 40% 15%, 45% 0%, 50% 15%, 55% 0%, 60% 15%, 65% 0%, 70% 15%, 75% 0%, 80% 15%, 85% 0%, 90% 15%, 95% 0%, 100% 15%, 100% 100%, 0% 100%);
+}
+
+.torn-paper-bottom {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 95% 100%, 90% 85%, 85% 100%, 80% 85%, 75% 100%, 70% 85%, 65% 100%, 60% 85%, 55% 100%, 50% 85%, 45% 100%, 40% 85%, 35% 100%, 30% 85%, 25% 100%, 20% 85%, 15% 100%, 10% 85%, 5% 100%, 0% 85%);
 }

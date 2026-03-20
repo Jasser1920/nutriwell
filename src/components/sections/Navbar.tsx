@@ -1,35 +1,63 @@
 
 "use client"
 
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { ShoppingCart, Search, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Menu } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
-{/* NAVIGATIONAL HEADER SECTION */}
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2">
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-bold tracking-tight text-primary">NutriWell</span>
-          </Link>
-        </div>
-        
-        <div className="hidden md:flex items-center gap-8">
-          <Link href="#products" className="text-sm font-medium transition-colors hover:text-primary">Products</Link>
-          <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
-          <Link href="#why-us" className="text-sm font-medium transition-colors hover:text-primary">Why NutriWell</Link>
-          <Link href="#testimonials" className="text-sm font-medium transition-colors hover:text-primary">Success Stories</Link>
-          <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
-          <Button variant="default" size="sm" className="bg-accent hover:bg-accent/90">Shop Now</Button>
+    <nav className={cn(
+      "fixed top-0 left-0 w-full z-[100] transition-all duration-300 bg-white",
+      scrolled ? "h-16 shadow-md" : "h-20 border-b border-gray-100"
+    )}>
+      <div className="container mx-auto h-full px-4 flex items-center justify-between">
+        {/* Logo */}
+        <Link href="/" className="text-2xl font-extrabold text-brand-dark flex items-center gap-1">
+          <span className="text-brand-green">✦</span> Nutriwell
+        </Link>
+
+        {/* Desktop Nav */}
+        <div className="hidden lg:flex items-center gap-8">
+          {['Home', 'Features', 'Product', 'Ingredient', 'Pricing', 'Shop', 'News', 'Contacts'].map((link) => (
+            <Link 
+              key={link} 
+              href={`#${link.toLowerCase()}`}
+              className={cn(
+                "text-sm font-semibold transition-colors hover:text-brand-green",
+                link === 'Home' ? "text-brand-green" : "text-brand-dark"
+              )}
+            >
+              {link}
+            </Link>
+          ))}
         </div>
 
-        <div className="md:hidden">
-          <Button variant="ghost" size="icon">
-            <Menu className="h-6 w-6" />
-          </Button>
+        {/* Right Actions */}
+        <div className="flex items-center gap-4 md:gap-6">
+          <button className="text-brand-dark hover:text-brand-green transition-colors">
+            <Search className="w-5 h-5" />
+          </button>
+          <button className="relative text-brand-dark hover:text-brand-green transition-colors">
+            <ShoppingCart className="w-5 h-5" />
+            <span className="absolute -top-2 -right-2 bg-brand-green text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+          </button>
+          <div className="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center text-white cursor-pointer hover:bg-brand-green/90 transition-colors hidden md:flex">
+            <span className="text-sm font-bold">JD</span>
+          </div>
+          <button className="lg:hidden text-brand-dark">
+            <Menu className="w-6 h-6" />
+          </button>
         </div>
       </div>
     </nav>
